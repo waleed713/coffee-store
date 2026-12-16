@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+const { title = 'Artificer Coffee Roasters — Good coffee. No shortcuts.', description = 'Thoughtfully sourced coffee, carefully roasted. Explore specialty coffee and brewing gear.', canonical = '', chrome = true } = Astro.props;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#251910" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {(canonical || canonicalUrl) && <link rel="canonical" href={canonical || canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {(canonical || canonicalUrl) && <meta property="og:url" content={canonical || canonicalUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+  </head>
+  <body>
+    {chrome && <div class="announcement">GOOD COFFEE. GOOD PEOPLE. GOOD DAYS. <span>DISCOVER YOUR NEXT FAVOURITE.</span></div>}
+    {chrome && <header class="site-header">
+      <a href="/" class="brand" aria-label="Artificer Coffee Roasters home"><span class="brand-symbol">A.</span><span>ARTIFICER<small>COFFEE ROASTERS</small></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/shop/">Shop coffee</a><a href="/origins/">Our origins</a><a href="/about/">Our story</a><a href="/gear/">Brew gear</a><a href="/brew-guide/">Brew guide</a>
+      </nav>
+      <div class="header-actions"><a href="/contact/">CONTACT</a><a href="/cart/" class="bag-link">BAG <span id="cart-count" aria-live="polite">0</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+    </header>}
+    <slot />
+    {chrome && <footer class="site-footer">
+      <a href="/" class="brand footer-brand"><span class="brand-symbol">A.</span><span>ARTIFICER<small>COFFEE ROASTERS</small></span></a>
+      <p>GOOD COFFEE. GOOD PEOPLE. GOOD DAYS.</p>
+      <div class="footer-links"><a href="/shop/">SHOP</a><a href="/origins/">ORIGINS</a><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a><a href="/journal/">JOURNAL</a><a href="/faq/">FAQ</a></div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} ARTIFICER COFFEE ROASTERS</span><span>MADE FOR COFFEE PEOPLE.</span></div>
+      <p class="footer-disclaimer">Independent demo storefront. Product details, pricing, fulfilment and availability require verification before launch.</p>
+    </footer>}
+    <script>
+      import '../scripts/store.js';
+    </script>
+  </body>
+</html>

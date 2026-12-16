@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { products, imageUrl, money } from '../data/products';
+const coffee = products.filter(p => p.category !== 'Gear');
+---
+<Layout title="Shop Specialty Coffee — Artificer" description="Explore single origins, blends and decaf coffee from the Artificer sample catalogue.">
+  <main class="page-shell shop-page">
+    <section class="page-hero"><p class="eyebrow">THE ARTIFICER COFFEE SELECTION</p><h1>Find your <span>perfect cup.</span></h1><p>Explore the collection, follow your curiosity and find a coffee that fits your ritual.</p></section>
+    <section class="catalogue" aria-label="Coffee catalogue">
+      <div class="catalogue-tools"><label class="search-field"><span>SEARCH</span><input id="catalog-search" type="search" placeholder="Coffee, origin or tasting note" /></label><label class="select-field"><span>ORIGIN</span><select id="origin-filter"><option value="all">All origins</option>{[...new Set(coffee.map(p=>p.origin))].map(origin=><option value={origin}>{origin}</option>)}</select></label><label class="select-field"><span>SORT BY</span><select id="catalog-sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></label></div>
+      <div class="filter-buttons catalogue-filters"><button class="filter-btn active" data-filter-category="all">ALL COFFEE</button><button class="filter-btn" data-filter-category="Single Origin">SINGLE ORIGIN</button><button class="filter-btn" data-filter-category="Blends">BLENDS</button><button class="filter-btn" data-filter-category="Decaf">DECAF</button></div>
+      <p class="results-count" id="results-count">{coffee.length} coffees</p>
+      <div class="product-grid catalogue-grid" id="catalog-grid">
+        {coffee.map((p,i)=><article class="product-card" data-card data-category={p.category} data-origin={p.origin} data-price={p.price} data-name={p.name}>
+          <a class="product-image" href={`/products/${p.slug}/`}><img src={imageUrl(p.image,750)} alt={p.name} loading="lazy"/><span class="product-index">{String(i+1).padStart(2,'0')}</span><span class="product-quick">VIEW COFFEE ↗</span></a>
+          <div class="product-info"><label class="compare-check"><input type="checkbox" data-compare data-slug={p.slug} data-name={p.name} data-price={p.price} data-origin={p.origin} data-weight={p.weight} data-notes={p.notes} data-category={p.category}/> COMPARE</label><div class="product-meta"><span>{p.category}</span><span>{p.weight}</span></div><h3><a href={`/products/${p.slug}/`}>{p.name}</a></h3><p>{p.notes}</p><div class="product-bottom"><strong>{money(p.price)}</strong><button class="add-button" type="button" data-add-to-cart data-slug={p.slug} data-product={p.name} data-price={p.price} data-image={imageUrl(p.image,180)}>ADD TO BAG +</button></div></div>
+        </article>)}
+      </div><p class="empty-results" id="empty-results" hidden>No coffee matches those filters. Try a different search.</p>
+      <div class="compare-dock" id="compare-dock" hidden><span id="compare-count">0 selected</span><button type="button" id="compare-open" class="button button-dark">COMPARE SELECTED ↗</button><button type="button" id="compare-clear" class="remove-link">CLEAR</button></div>
+      <dialog class="compare-dialog" id="compare-dialog"><div class="compare-dialog-head"><p class="eyebrow">SIDE BY SIDE</p><button type="button" id="compare-close" aria-label="Close comparison">×</button></div><div id="compare-table"></div></dialog>
+      <p class="product-footnote">Catalogue details and prices are sample content supplied for this demo. Confirm against the actual product list before launch.</p>
+    </section>
+  </main>
+  <script>
+    const cards = Array.from(document.querySelectorAll('[data-card]'));
+    const search = document.querySelector('#catalog-search'); const origin = document.querySelector('#origin-filter'); const sort = document.querySelector('#catalog-sort'); const count = document.querySelector('#results-count'); const empty = document.querySelector('#empty-results');
+    let category = 'all';
+    function applyFilters(){ const q=(search?.value||'').toLowerCase().trim(); const visible=cards.filter(card=>{const match=(category==='all'||card.dataset.category===category)&&(origin?.value==='all'||card.dataset.origin===origin?.value)&&(`${card.dataset.name} ${card.dataset.origin} ${card.textContent}`).toLowerCase().includes(q); card.hidden=!match; return match;}); visible.sort((a,b)=>sort?.value==='low'?Number(a.dataset.price)-Number(b.dataset.price):sort?.value==='high'?Number(b.dataset.price)-Number(a.dataset.price):sort?.value==='az'?a.dataset.name.localeCompare(b.dataset.name):cards.indexOf(a)-cards.indexOf(b)); const grid=document.querySelector('#catalog-grid'); visible.forEach(card=>grid?.append(card)); if(count)count.textContent=`${visible.length} ${visible.length===1?'coffee':'coffees'}`; if(empty)empty.hidden=visible.length!==0; }
+    document.querySelectorAll('[data-filter-category]').forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filterCategory||'all';document.querySelectorAll('[data-filter-category]').forEach(b=>b.classList.toggle('active',b===button));applyFilters();}));
+    [search,origin,sort].forEach(control=>control?.addEventListener('input',applyFilters));
+    const selected = new Map(); const dock=document.querySelector('#compare-dock'); const compareCount=document.querySelector('#compare-count'); const dialog=document.querySelector('#compare-dialog');
+    const refreshCompare=()=>{if(compareCount)compareCount.textContent=`${selected.size} selected`;if(dock)dock.hidden=selected.size===0;document.querySelectorAll('[data-compare]').forEach(input=>{input.disabled=selected.size>=3&&!input.checked;});};
+    document.querySelectorAll('[data-compare]').forEach(input=>input.addEventListener('change',()=>{if(input.checked){if(selected.size>=3){input.checked=false;return;}selected.set(input.dataset.slug,{name:input.dataset.name,price:input.dataset.price,origin:input.dataset.origin,weight:input.dataset.weight,notes:input.dataset.notes,category:input.dataset.category});}else selected.delete(input.dataset.slug);refreshCompare();}));
+    document.querySelector('#compare-clear')?.addEventListener('click',()=>{selected.clear();document.querySelectorAll('[data-compare]').forEach(input=>input.checked=false);refreshCompare();});
+    document.querySelector('#compare-open')?.addEventListener('click',()=>{const rows=[['Product', 'name'],['Category','category'],['Origin','origin'],['Pack size','weight'],['Tasting notes','notes'],['Price','price']];const table=document.querySelector('#compare-table');if(table)table.innerHTML=`<table><thead><tr><th>DETAIL</th>${[...selected.values()].map(p=>`<th>${p.name}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(([label,key])=>`<tr><th>${label}</th>${[...selected.values()].map(p=>`<td>${key==='price'?new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(Number(p.price)):p[key]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;dialog?.showModal();});
+    document.querySelector('#compare-close')?.addEventListener('click',()=>dialog?.close());
+  </script>
+</Layout>

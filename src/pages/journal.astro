@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+const stories=[{tag:'BREWING NOTES',title:'A slower start to the day',desc:'Build a small morning ritual around good coffee, a favourite cup and a few quiet minutes.',img:'photo-1495474472287-4d71bcdd2085'},{tag:'COFFEE CULTURE',title:'The details behind a better brew',desc:'From grind size to water temperature, small changes can shape what ends up in your cup.',img:'photo-1442512595331-e89e73853f31'},{tag:'ORIGIN STORIES',title:'Getting curious about origin',desc:'Explore how place, variety and processing can influence the flavours you notice.',img:'photo-1511537190424-bbbab87ac5eb'}];
+---
+<Layout title="Journal — Artificer Coffee Roasters" description="Brewing notes, coffee culture and ideas for your next cup.">
+  <main class="page-shell editorial-page"><section class="page-hero"><p class="eyebrow">NOTES FROM THE COFFEE WORLD</p><h1>The coffee <span>journal.</span></h1><p>Ideas, rituals and little things worth knowing about coffee.</p></section><section class="journal-grid">{stories.map((s,i)=><article class="journal-card"><img src={`https://images.unsplash.com/${s.img}?auto=format&fit=crop&w=1000&q=85`} alt="Coffee journal feature" loading="lazy"/><div><span>{s.tag} · 0{i+1}</span><h2>{s.title}</h2><p>{s.desc}</p><span class="journal-read">EDITORIAL PREVIEW</span></div></article>)}</section><p class="product-footnote">These are editorial preview entries, not published articles. Add original photography and approved copy before launch.</p></main>
+</Layout>

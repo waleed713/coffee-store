@@ -1,0 +1,405 @@
+
+---
+import Layout from '../layouts/Layout.astro';
+
+const products = [
+  { name: 'Guatemala Santa Clara Estate Gesha', weight: '150g', price: 48, category: 'Single Origin', country: 'Guatemala', notes: 'Floral · Citrus · Honey', image: 'photo-1442512595331-e89e73853f31' },
+  { name: 'Seasonal Blend', weight: '1kg', price: 82, category: 'Blends', country: 'Australia', notes: 'Chocolate · Caramel · Sweet', image: 'photo-1447933601403-0c6688de566e' },
+  { name: 'Colombia La Serrania DECAF', weight: '250g', price: 26, category: 'Decaf', country: 'Colombia', notes: 'Milk Chocolate · Stone Fruit', image: 'photo-1559525839-b184a4d698c7' },
+  { name: 'El Salvador Finca Aguacatal', weight: '250g', price: 32, category: 'Single Origin', country: 'El Salvador', notes: 'Orange · Caramel · Almond', image: 'photo-1495474472287-4d71bcdd2085' },
+  { name: 'Ethiopia Bishan Wate', weight: '250g', price: 32, category: 'Single Origin', country: 'Ethiopia', notes: 'Jasmine · Peach · Bergamot', image: 'photo-1511537190424-bbbab87ac5eb' },
+  { name: 'Kenya Ndocha Estate AB', weight: '250g', price: 34, category: 'Single Origin', country: 'Kenya', notes: 'Blackcurrant · Citrus · Floral', image: 'photo-1501339847302-ac426a4a7cbb' },
+  { name: 'Seasonal Blend', weight: '250g', price: 23.50, category: 'Blends', country: 'Australia', notes: 'Chocolate · Caramel · Sweet', image: 'photo-1498804103079-a6351b050096' },
+  { name: "Single Origin Shoji's Choice", weight: '250g', price: 28, category: 'Single Origin', country: 'Seasonal', notes: 'A rotating seasonal selection', image: 'photo-1509042239860-f550ce710b93' }
+];
+
+const gear = [
+  { name: 'Aeropress Maker', description: 'Your everyday brewing companion.', price: 69, image: 'photo-1517668808822-9ebb02f2a0e6' },
+  { name: 'Cap v2.0', description: 'Designed with our signature identity.', price: 40, image: 'photo-1521369909029-2afed882baee' },
+  { name: 'Logo Market Tote', description: 'Your daily coffee companion.', price: 50, image: 'photo-1544816155-12df9643f363' },
+  { name: 'Socks Attaque x Artificer', description: 'A little collaboration for everyday.', price: 30, image: 'photo-1586350977771-b3b0abd50c82' }
+];
+
+const cities = ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide', 'Canberra', 'Hobart', 'Darwin', 'Gold Coast'];
+---
+
+<Layout chrome={false} title="Artificer Coffee Roasters — Good coffee. No shortcuts." description="Thoughtfully sourced specialty coffee, carefully roasted. Explore coffee and brewing gear.">
+  <div class="announcement">
+    GOOD COFFEE. GOOD PEOPLE. GOOD DAYS. <span>DISCOVER YOUR NEXT FAVOURITE.</span>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-symbol">A.</span>
+      <span>ARTIFICER<small>COFFEE ROASTERS</small></span>
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="/shop/">Shop coffee</a>
+      <a href="/origins/">Our origins</a>
+      <a href="/about/">Our story</a>
+      <a href="/gear/">Brew gear</a><a href="/brew-guide/">Brew guide</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/shop/" class="search-link">EXPLORE</a>
+      <a href="/cart/" class="bag-link">BAG <span id="cart-count">0</span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+        poster="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=2200&q=90"
+        aria-label="Cinematic close-up of specialty coffee being prepared">
+        <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_25fps.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content" data-hero-content>
+        <p class="eyebrow light" data-hero-item>SPECIALTY COFFEE · AUSTRALIA</p>
+        <h1 data-hero-item>Good coffee.<br />No shortcuts.</h1>
+        <p class="hero-description" data-hero-item>
+          Thoughtfully sourced. Carefully roasted.<br />
+          Made for the moments worth slowing down for.
+        </p>
+        <div class="hero-buttons" data-hero-item>
+          <a href="#shop" class="button button-light">EXPLORE OUR COFFEE <span>↗</span></a>
+          <a href="#story" class="text-link light">OUR STORY <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>INDEPENDENT COFFEE CULTURE</span>
+        <span>EST. AUSTRALIA — 2026</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro section-padding reveal-section">
+      <div class="intro-label">01 / THE ART OF COFFEE</div>
+      <div class="intro-content">
+        <p class="eyebrow">MORE THAN JUST YOUR MORNING CUP</p>
+        <h2>It's not just coffee.<br />It's <span>a whole experience.</span></h2>
+        <p>
+          From exceptional farms around the world to your favourite brewing ritual,
+          we believe every great cup starts with curiosity, care and a little obsession.
+        </p>
+        <a href="#story" class="underlined-link">GET TO KNOW US ↗</a>
+      </div>
+      <div class="intro-image">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000&q=85" alt="Freshly roasted specialty coffee" loading="lazy" />
+        <span>GOOD THINGS TAKE TIME.</span>
+      </div>
+    </section>
+
+    <!-- CITY EXPLORER -->
+    <section class="city-section section-padding reveal-section">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">FIND YOUR COFFEE COMMUNITY</p>
+          <h2>Australia, <span>one cup at a time.</span></h2>
+        </div>
+        <p>Explore coffee culture across Australia's favourite cities.</p>
+      </div>
+
+      <div class="city-search">
+        <span>⌕</span>
+        <input id="city-search" type="search" placeholder="Search an Australian city..." aria-label="Search Australian cities" />
+        <span class="search-hint">AUSTRALIA</span>
+      </div>
+
+      <div class="city-list" id="city-list">
+        {cities.map((city, index) => (
+          <button class="city-item" data-city={city}>
+            <span class="city-number">0{index + 1}</span>
+            <span>{city}</span>
+            <span class="city-arrow">↗</span>
+          </button>
+        ))}
+      </div>
+      <p class="city-note">City discovery is currently a demonstration. Local cafe and delivery listings will be connected to verified data.</p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="shop-section section-padding reveal-section" id="shop">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">FRESHLY ROASTED, READY FOR YOU</p>
+          <h2>Find your <span>perfect cup.</span></h2>
+        </div>
+        <a href="#gear" class="underlined-link">EXPLORE BREW GEAR ↗</a>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="All">ALL COFFEE</button>
+          <button class="filter-btn" data-filter="Single Origin">SINGLE ORIGIN</button>
+          <button class="filter-btn" data-filter="Blends">BLENDS</button>
+          <button class="filter-btn" data-filter="Decaf">DECAF</button>
+        </div>
+        <select id="sort-products" aria-label="Sort products">
+          <option value="default">FEATURED</option>
+          <option value="low">PRICE: LOW TO HIGH</option>
+          <option value="high">PRICE: HIGH TO LOW</option>
+          <option value="name">NAME: A TO Z</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        {products.map((product, index) => (
+          <article class="product-card" data-category={product.category} data-price={product.price} data-name={product.name}>
+            <a class="product-image" href="/shop/" aria-label={`View ${product.name}`}>
+              <img src={`https://images.unsplash.com/${product.image}?w=750&q=85`} alt={product.name} loading="lazy" />
+              <span class="product-index">0{index + 1}</span>
+              <span class="product-quick">SPECIALTY COFFEE ↗</span>
+            </a>
+            <div class="product-info">
+              <div class="product-meta"><span>{product.category}</span><span>{product.weight}</span></div>
+              <h3>{product.name}</h3>
+              <p>{product.notes}</p>
+              <div class="product-bottom">
+                <strong>A${product.price.toFixed(2)}</strong>
+                <button class="add-button" data-add-to-cart data-slug={`${product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${index}`} data-product={product.name} data-price={product.price} data-image={`https://images.unsplash.com/${product.image}?w=180&q=75`} aria-label={`Add ${product.name} to bag`}>ADD TO BAG +</button>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="product-footnote">Prices shown in Australian dollars (AUD).</p>
+    </section>
+
+    <!-- ORIGINS -->
+    <section class="origins-section section-padding reveal-section" id="origins">
+      <div class="origins-heading">
+        <p class="eyebrow light">FROM THE WORLD'S FINEST GROWING REGIONS</p>
+        <h2>Every origin<br />has a <span>story.</span></h2>
+        <p>Discover the places, people and flavours behind exceptional coffee.</p>
+      </div>
+
+      <div class="origin-grid">
+        <article class="origin-card">
+          <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=800&q=85" alt="Coffee beans and brewing" loading="lazy" />
+          <div><span>01 / AFRICA</span><h3>Ethiopia</h3><p>Floral · Bright · Expressive</p></div>
+        </article>
+        <article class="origin-card">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=85" alt="Specialty coffee preparation" loading="lazy" />
+          <div><span>02 / SOUTH AMERICA</span><h3>Colombia</h3><p>Sweet · Balanced · Complex</p></div>
+        </article>
+        <article class="origin-card">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=85" alt="Roasted coffee beans" loading="lazy" />
+          <div><span>03 / CENTRAL AMERICA</span><h3>Guatemala</h3><p>Rich · Smooth · Refined</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section section-padding reveal-section" id="story">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=1100&q=85" alt="Coffee being prepared by a barista" loading="lazy" />
+      </div>
+      <div class="story-content">
+        <p class="eyebrow">02 / OUR PHILOSOPHY</p>
+        <h2>Obsessed with<br /><span>the little things.</span></h2>
+        <p>
+          Great coffee is never an accident. It's the result of thoughtful sourcing,
+          careful roasting and a genuine respect for the people behind every bean.
+        </p>
+        <p>
+          We celebrate the journey from the farm to the cup, making every brew
+          something worth looking forward to.
+        </p>
+        <a href="#newsletter" class="button button-dark">STAY IN THE LOOP ↗</a>
+      </div>
+    </section>
+
+    <!-- GEAR -->
+    <section class="gear-section section-padding reveal-section" id="gear">
+      <div class="section-top">
+        <div><p class="eyebrow">THE TOOLS OF THE TRADE</p><h2>Brew better. <span>Every day.</span></h2></div>
+        <span class="eyebrow">BEYOND THE BEANS / 04 ITEMS</span>
+      </div>
+      <div class="gear-grid">
+        {gear.map(item => (
+          <article class="gear-card">
+            <div class="gear-image">
+              <img src={`https://images.unsplash.com/${item.image}?w=700&q=85`} alt={item.name} loading="lazy" />
+            </div>
+            <div class="gear-info">
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <div><strong>A${item.price.toFixed(2)}</strong><button class="add-button" data-add-to-cart data-slug={item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')} data-product={item.name} data-price={item.price} data-image={`https://images.unsplash.com/${item.image}?w=180&q=75`}>ADD +</button></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="review-section section-padding reveal-section">
+      <p class="eyebrow">GOOD COFFEE SPEAKS FOR ITSELF</p>
+      <h2>Words from the <span>coffee community.</span></h2>
+      <div class="review-content">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"The kind of coffee that makes you look forward to waking up."</blockquote>
+        <p>DEMO CUSTOMER REVIEW · SAMPLE CONTENT</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section section-padding reveal-section">
+      <div class="faq-intro">
+        <p class="eyebrow">A LITTLE MORE INFORMATION</p>
+        <h2>Good questions.<br /><span>Great coffee.</span></h2>
+        <p>Everything you need to know before your next brew.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>How should I store my coffee? <span>+</span></summary><p>Store coffee in an airtight container in a cool, dry place away from direct sunlight.</p></details>
+        <details><summary>How fresh is your coffee? <span>+</span></summary><p>Check each product's roast date and product information for freshness details.</p></details>
+        <details><summary>Do you offer different grind options? <span>+</span></summary><p>Grind options will be added when product-level grind selection is configured.</p></details>
+        <details><summary>Which coffee is best for espresso? <span>+</span></summary><p>Explore the tasting notes and roast profiles to find a coffee suited to your preferred brewing method.</p></details>
+        <details><summary>Do you deliver across Australia? <span>+</span></summary><p>Shipping coverage and rates will be confirmed when the store's shipping service is connected.</p></details>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter-section reveal-section" id="newsletter">
+      <p class="eyebrow light">A GOOD THING IN YOUR INBOX</p>
+      <h2>Stay a little<br /><span>closer to coffee.</span></h2>
+      <p>Fresh releases, brewing ideas and stories worth sharing.</p>
+      <form id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Your email address" required aria-label="Your email address" />
+        <button type="submit">SIGN ME UP ↗</button>
+      </form>
+      <p id="newsletter-message" class="newsletter-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/" class="brand footer-brand"><span class="brand-symbol">A.</span><span>ARTIFICER<small>COFFEE ROASTERS</small></span></a>
+    <p>GOOD COFFEE. GOOD PEOPLE. GOOD DAYS.</p>
+    <div class="footer-links"><a href="/shop/">SHOP</a><a href="/origins/">ORIGINS</a><a href="/about/">ABOUT</a><a href="/contact/">CONTACT</a><a href="/journal/">JOURNAL</a><a href="/faq/">FAQ</a></div>
+    <div class="footer-bottom"><span>© 2026 ARTIFICER COFFEE ROASTERS</span><span>MADE FOR COFFEE PEOPLE.</span></div>
+  </footer>
+</Layout>
+
+<script>
+  // Product category filters
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const productGrid = document.querySelector('#product-grid');
+  const sortSelect = document.querySelector<HTMLSelectElement>('#sort-products');
+  let activeCategory = 'All';
+
+  function updateProducts() {
+    if (!productGrid) return;
+    const cards = Array.from(productGrid.querySelectorAll<HTMLElement>('.product-card'));
+
+    cards.forEach(card => {
+      card.hidden = activeCategory !== 'All' && card.dataset.category !== activeCategory;
+    });
+
+    const visibleCards = cards.filter(card => !card.hidden);
+    const sort = sortSelect?.value;
+
+    visibleCards.sort((a, b) => {
+      if (sort === 'low') return Number(a.dataset.price) - Number(b.dataset.price);
+      if (sort === 'high') return Number(b.dataset.price) - Number(a.dataset.price);
+      if (sort === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+      return cards.indexOf(a) - cards.indexOf(b);
+    });
+
+    visibleCards.forEach(card => productGrid.appendChild(card));
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.filter || 'All';
+      filterButtons.forEach(item => item.classList.toggle('active', item === button));
+      updateProducts();
+    });
+  });
+
+  sortSelect?.addEventListener('change', updateProducts);
+
+  // City search
+  const citySearch = document.querySelector<HTMLInputElement>('#city-search');
+  const cityItems = document.querySelectorAll<HTMLElement>('.city-item');
+
+  citySearch?.addEventListener('input', () => {
+    const query = citySearch.value.toLowerCase().trim();
+    cityItems.forEach(item => {
+      item.hidden = !(item.dataset.city || '').toLowerCase().includes(query);
+    });
+  });
+
+  cityItems.forEach(item => {
+    item.addEventListener('click', () => {
+      if (citySearch) citySearch.value = item.dataset.city || '';
+      cityItems.forEach(city => city.classList.toggle('selected', city === item));
+    });
+  });
+
+  // Demo newsletter validation
+  const newsletterForm = document.querySelector<HTMLFormElement>('#newsletter-form');
+  newsletterForm?.addEventListener('submit', event => {
+    event.preventDefault();
+    const email = document.querySelector<HTMLInputElement>('#newsletter-email');
+    const message = document.querySelector<HTMLElement>('#newsletter-message');
+
+    if (email?.validity.valid && message) {
+      message.textContent = 'Thanks! This is a demo form. Connect a newsletter service to save subscriptions.';
+      newsletterForm.reset();
+    }
+  });
+</script>
+
+
+<script is:inline type="module">
+  import { gsap } from 'https://esm.sh/gsap@3.12.5';
+  import { ScrollTrigger } from 'https://esm.sh/gsap@3.12.5/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    gsap.from('[data-hero-item]', {
+      y: 42,
+      opacity: 0,
+      duration: 1.05,
+      stagger: 0.16,
+      ease: 'power3.out',
+      delay: 0.25
+    });
+
+    gsap.from('.hero-video', {
+      scale: 1.12,
+      duration: 2.1,
+      ease: 'power2.out'
+    });
+
+    gsap.utils.toArray('.reveal-section').forEach((section) => {
+      const targets = section.querySelectorAll(
+        '.eyebrow, h2, h3, .intro-label, .section-top > p, .intro-content > p, .intro-image, .city-search, .city-item, .product-card, .origin-card, .story-image, .story-content > p, .gear-card, .review-content, .faq-list details, .newsletter-section form'
+      );
+
+      if (!targets.length) return;
+
+      gsap.from(targets, {
+        y: 34,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.075,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 78%',
+          once: true
+        }
+      });
+    });
+  }
+</script>

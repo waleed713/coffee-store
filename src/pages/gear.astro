@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { products, imageUrl, money } from '../data/products';
+const gear = products.filter(product => product.category === 'Gear');
+---
+<Layout title="Brew Gear — Artificer Coffee Roasters" description="Explore brewing tools and everyday merchandise in the Artificer demo catalogue.">
+  <main class="page-shell shop-page"><section class="page-hero"><p class="eyebrow">THE TOOLS OF THE TRADE</p><h1>Brew better.<br/><span>Every day.</span></h1><p>Thoughtful tools and everyday essentials for your coffee ritual.</p></section><section class="catalogue"><div class="product-grid catalogue-grid">{gear.map((p,i)=><article class="product-card"><a class="product-image" href={`/products/${p.slug}/`}><img src={imageUrl(p.image,800)} alt={p.name} loading="lazy"/><span class="product-index">0{i+1}</span><span class="product-quick">VIEW ITEM ↗</span></a><div class="product-info"><div class="product-meta"><span>{p.category}</span><span>{p.weight}</span></div><h3><a href={`/products/${p.slug}/`}>{p.name}</a></h3><p>{p.notes}</p><div class="product-bottom"><strong>{money(p.price)}</strong><button class="add-button" data-add-to-cart data-slug={p.slug} data-product={p.name} data-price={p.price} data-image={imageUrl(p.image,180)}>ADD TO BAG +</button></div></div></article>)}</div><p class="product-footnote">Merchandise names, descriptions and prices are sample content. Confirm actual stock and product specifications before launch.</p></section></main>
+</Layout>

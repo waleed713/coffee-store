@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { products, imageUrl, money } from '../../data/products';
+export function getStaticPaths(){ return products.map(product=>({params:{slug:product.slug},props:{product}})); }
+const { product } = Astro.props;
+---
+<Layout title={`${product.name} — Artificer Coffee Roasters`} description={`${product.name}: ${product.notes}. Explore the Artificer sample coffee catalogue.`}>
+  <main class="page-shell product-detail-page">
+    <p class="breadcrumb"><a href="/">HOME</a> / <a href="/shop/">SHOP</a> / {product.name.toUpperCase()}</p>
+    <section class="product-detail"><div class="detail-image"><img src={imageUrl(product.image,1400)} alt={product.name}/><span class="image-caption">ARTIFICER / COFFEE SELECTION</span></div><div class="detail-copy"><p class="eyebrow">{product.category.toUpperCase()} · {product.origin.toUpperCase()}</p><h1>{product.name}</h1><p class="detail-notes">{product.notes}</p><strong class="detail-price">{money(product.price)}</strong><p class="detail-description">{product.description}</p><div class="detail-facts"><div><span>PACK SIZE</span><strong>{product.weight}</strong></div><div><span>ORIGIN / TYPE</span><strong>{product.origin}</strong></div>{product.brew && <div><span>BREW SUGGESTION</span><strong>{product.brew}</strong></div>}</div><button class="button button-dark detail-add" data-add-to-cart data-slug={product.slug} data-product={product.name} data-price={product.price} data-image={imageUrl(product.image,180)}>ADD TO BAG — {money(product.price)}</button><p class="demo-note">Product specifications and pricing are sample data. Verify before accepting orders.</p><a class="underlined-link" href="/shop/">← BACK TO ALL COFFEE</a></div></section>
+  </main>
+</Layout>

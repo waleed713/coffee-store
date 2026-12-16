@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact — Artificer Coffee Roasters" description="Contact the Artificer Coffee Roasters team.">
+  <main class="page-shell contact-page"><section class="page-hero"><p class="eyebrow">LET'S TALK COFFEE</p><h1>Say <span>hello.</span></h1><p>Questions about coffee, gear or an order? Send a message using the form below.</p></section><section class="contact-layout"><div><p class="eyebrow">GET IN TOUCH</p><h2>Good conversations<br/><span>start somewhere.</span></h2><p>Business email and social links can be added here once official contact details are supplied.</p><p class="contact-placeholder">OFFICIAL CONTACT DETAILS TO BE ADDED</p></div><form class="contact-form" id="contact-form"><label>Your name<input name="name" autocomplete="name" required placeholder="Name"/></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"/></label><label>What can we help with?<select name="topic"><option>General enquiry</option><option>Coffee and products</option><option>Order support</option><option>Wholesale enquiry</option></select></label><label>Your message<textarea name="message" rows="5" required placeholder="Write your message..."></textarea></label><button class="button button-dark" type="submit">PREPARE MESSAGE ↗</button><p class="form-message" aria-live="polite">Demo form: messages are not sent or stored. Connect an email service or backend before launch.</p></form></section></main>
+  <script>
+    const form=document.querySelector('#contact-form');form?.addEventListener('submit',event=>{event.preventDefault();const msg=form.querySelector('.form-message');if(msg)msg.textContent='The form is validated, but no message has been sent. Add your official email address or connect a form service to enable delivery.';});
+  </script>
+</Layout>
